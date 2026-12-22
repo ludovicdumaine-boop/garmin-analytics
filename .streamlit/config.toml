@@ -1,0 +1,7 @@
+[server]
+# Listen on this PC only; nothing else on the network can reach the dashboard.
+address = "127.0.0.1"
+headless = false
+
+[browser]
+gatherUsageStats = false

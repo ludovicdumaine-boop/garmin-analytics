@@ -1,0 +1,15 @@
+# Everything the test suite needs (CI and local). The Lambda packages are built
+# separately by scripts\build_*.cmd; the dashboard has src/app/requirements.txt.
+pytest>=8
+boto3>=1.34
+requests>=2.31
+tenacity>=8.3
+pydantic>=2.7,<2.10
+pydantic-settings>=2.3,<2.10
+structlog>=24.2
+fitdecode>=0.10
+pyarrow>=17
+polars>=1.0
+plotly>=5.24
+streamlit>=1.40
+pyiceberg[pyarrow,glue]>=0.12

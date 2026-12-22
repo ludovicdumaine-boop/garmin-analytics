@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "garmin-analytics-terrain"
+version = "0.1.0"
+description = "Terrain Lambda: elevation from a terrain model, stored next to Garmin's altitude."
+requires-python = ">=3.12"
+dependencies = [
+    "garmin-analytics-common",
+    "structlog>=24.2",
+    # Only needed in AWS (store.py); not required for unit tests.
+    "pyarrow>=17",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["garmin_analytics_terrain"]
+
+[tool.importlinter]
+root_packages = ["garmin_analytics_terrain"]
+
+[[tool.importlinter.contracts]]
+name = "Terrain must not import ingestion or processing"
+type = "forbidden"
+source_modules = ["garmin_analytics_terrain"]
+forbidden_modules = ["garmin_analytics_ingestion", "garmin_analytics_processing"]

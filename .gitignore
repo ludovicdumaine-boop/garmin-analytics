@@ -1,0 +1,51 @@
+# Local dashboard settings (bucket name; contains the AWS account id)
+dashboard.env
+
+# Python
+__pycache__/
+
+# Build artefacts
+dist/
+dist\
+*.py[cod]
+*.pyo
+.venv/
+.env
+*.egg-info/
+dist/
+build/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+htmlcov/
+.coverage
+coverage.xml
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb output (nbstripout handles this via pre-commit)
+
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfplan
+*.tfvars
+!*.tfvars.example
+.terraform.lock.hcl
+
+# Secrets — never commit these
+.env
+*.pem
+*.key
+secrets.json
+credentials.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp

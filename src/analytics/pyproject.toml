@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "garmin-analytics-analytics"
+version = "0.1.0"
+description = "Pure analytics functions (no AWS, no Iceberg) for the Garmin Analytics platform."
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.hatch.build.targets.wheel]
+packages = ["garmin_analytics_analytics"]
+
+[tool.importlinter]
+root_packages = ["garmin_analytics_analytics"]
+
+[[tool.importlinter.contracts]]
+name = "Analytics must not depend on AWS, Iceberg or other platform packages"
+type = "forbidden"
+source_modules = ["garmin_analytics_analytics"]
+forbidden_modules = [
+    "boto3",
+    "botocore",
+    "pyiceberg",
+    "pyarrow",
+    "s3fs",
+    "garmin_analytics_ingestion",
+    "garmin_analytics_processing",
+]

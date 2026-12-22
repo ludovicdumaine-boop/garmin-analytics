@@ -1,0 +1,32 @@
+# Root pyproject.toml — dev tooling only.
+# Each deployable package has its own pyproject.toml under src/<module>/.
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "ANN"]
+ignore = [
+    "ANN101",  # Missing type annotation for 'self'
+    "ANN102",  # Missing type annotation for 'cls'
+]
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+exclude = ["notebooks/"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Import the platform packages straight from src/, without installing them.
+pythonpath = ["src/common", "src/ingestion", "src/analytics", "src/processing", "src/terrain", "src/datalake", "src/app"]
+addopts = "-v --tb=short"
+
+[tool.coverage.run]
+source = ["src"]
+omit = ["*/tests/*", "*/notebooks/*"]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true

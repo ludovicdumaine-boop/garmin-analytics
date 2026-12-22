@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "garmin-analytics-processing"
+version = "0.1.0"
+description = "Processing Lambda: raw -> validated -> curated Iceberg tables, plus aggregates."
+requires-python = ">=3.12"
+dependencies = [
+    "garmin-analytics-common",
+    "garmin-analytics-analytics",
+    "fitdecode>=0.10",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "structlog>=24.2",
+    # Only needed in AWS (lake.py, raw_store.py); not required for unit tests.
+    "pyiceberg[pyarrow,glue]>=0.12",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["garmin_analytics_processing"]
+
+[tool.importlinter]
+root_packages = ["garmin_analytics_processing"]
+
+[[tool.importlinter.contracts]]
+name = "Processing must not import ingestion (it never talks to Garmin)"
+type = "forbidden"
+source_modules = ["garmin_analytics_processing"]
+forbidden_modules = ["garmin_analytics_ingestion"]

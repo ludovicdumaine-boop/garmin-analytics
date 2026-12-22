@@ -1,0 +1,6 @@
+streamlit>=1.40
+polars>=1.0
+plotly>=5.24
+pyarrow>=17
+pyiceberg[pyarrow,glue]>=0.12
+boto3>=1.34
